@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Kumari Rashmi | DevOps Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{
+          --bg:#080b10;
+          --surface:#0d1117;
+          --panel:#111722;
+          --border:#1c2433;
+          --green:#00e5a0;
+          --green-dim:rgba(0,229,160,.08);
+          --blue:#4d9fff;
+          --orange:#ff8c42;
+          --text:#c9d1d9;
+          --text-dim:#6b7a8e;
+          --text-bright:#e6edf3;
+          --mono:'JetBrains Mono',monospace;
+          --display:'Bebas Neue',sans-serif;
+          --body:'DM Sans',sans-serif;
+        }
+        html{scroll-behavior:smooth}
+        body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none}
+        body::before{
+          content:'';position:fixed;inset:0;
+          background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+          background-size:60px 60px;opacity:.28;pointer-events:none;z-index:0;
+        }
+
+        /* CURSOR */
+        .cursor{position:fixed;width:10px;height:10px;background:var(--green);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s}
+        .cursor-ring{position:fixed;width:34px;height:34px;border:1px solid var(--green);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.38}
+
+        /* NAV */
+        nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(8,11,16,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+        .nav-logo{font-family:var(--mono);font-size:.78rem;color:var(--green);letter-spacing:.05em}
+        .nav-logo span{color:var(--text-dim)}
+        nav ul{list-style:none;display:flex;gap:2rem}
+        nav a{color:var(--text-dim);text-decoration:none;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+        nav a:hover{color:var(--green)}
+        @media(max-width:640px){nav{padding:1rem 1.2rem}nav ul{gap:.8rem}nav a{font-size:.58rem}}
+
+        /* LAYOUT */
+        section{position:relative;z-index:1;padding:6rem 3rem}
+        @media(max-width:768px){section{padding:4rem 1.4rem}}
+
+        /* HERO */
+        #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:7rem;gap:2.5rem}
+        .hero-tag{font-family:var(--mono);font-size:.7rem;color:var(--green);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:.7rem;animation:up .8s ease both}
+        .hero-tag::before{content:'';width:2rem;height:1px;background:var(--green)}
+        .hero-line{overflow:hidden}
+        .hero-line:nth-child(1) h1{animation:up .7s .1s ease both}
+        .hero-line:nth-child(2) h1{animation:up .7s .2s ease both}
+        .hero-line:nth-child(3) h1{animation:up .7s .3s ease both}
+        h1{font-family:var(--display);font-size:clamp(3.8rem,10.5vw,9.5rem);line-height:.92;letter-spacing:.02em;color:var(--text-bright)}
+        h1 em{color:var(--green);font-style:normal}
+        h1 .dim{color:var(--text-dim)}
+        .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;animation:up .7s .5s ease both}
+        .hero-bio{max-width:460px;color:var(--text-dim);font-size:.95rem;line-height:1.9}
+        .hero-bio strong{color:var(--text);font-weight:500}
+        .cta{display:flex;gap:1rem;flex-wrap:wrap}
+        .btn{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.72rem 1.4rem;text-decoration:none;border:1px solid;transition:background .2s,color .2s,transform .15s;display:inline-block}
+        .btn:hover{transform:translateY(-2px)}
+        .btn-p{background:var(--green);color:var(--bg);border-color:var(--green)}
+        .btn-p:hover{background:transparent;color:var(--green)}
+        .btn-o{background:transparent;color:var(--text);border-color:var(--border)}
+        .btn-o:hover{border-color:var(--green);color:var(--green)}
+
+        /* TICKER */
+        .ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.6rem 0;background:var(--panel);position:relative;z-index:1;animation:up .7s .65s ease both}
+        .ticker-inner{display:flex;gap:3rem;animation:tick 32s linear infinite;white-space:nowrap}
+        .ti{font-family:var(--mono);font-size:.68rem;color:var(--text-dim);display:flex;align-items:center;gap:.5rem}
+        .ti b{color:var(--green)}
+        @keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+        /* SECTION HEADER */
+        .sh{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:3.5rem}
+        .sn{font-family:var(--mono);font-size:.68rem;color:var(--green);letter-spacing:.1em;white-space:nowrap}
+        h2{font-family:var(--display);font-size:clamp(2.5rem,5vw,4.5rem);color:var(--text-bright);letter-spacing:.04em;line-height:1}
+        .sl{flex:1;height:1px;background:var(--border);align-self:center}
+
+        /* ABOUT */
+        .about-g{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start}
+        @media(max-width:768px){.about-g{grid-template-columns:1fr;gap:2rem}}
+        .about-text p{color:var(--text-dim);line-height:1.95;margin-bottom:1.1rem;font-size:.93rem}
+        .about-text p strong{color:var(--text);font-weight:500}
+        .badge-box{background:var(--panel);border:1px solid var(--border);padding:1.5rem;margin-top:1.5rem;position:relative;overflow:hidden}
+        .badge-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--blue))}
+        .badge-title{font-family:var(--mono);font-size:.62rem;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+        .badges{display:flex;flex-wrap:wrap;gap:.6rem}
+        .badge{font-family:var(--mono);font-size:.65rem;letter-spacing:.06em;padding:.35rem .8rem;border:1px solid}
+        .badge-new{color:var(--green);border-color:var(--green);background:var(--green-dim)}
+        .badge-orange{color:var(--orange);border-color:rgba(255,140,66,.3);background:rgba(255,140,66,.06)}
+        .badge-blue{color:var(--blue);border-color:rgba(77,159,255,.3);background:rgba(77,159,255,.06)}
+
+        /* OPEN TO WORK CARD */
+        .otw{background:var(--panel);border:1px solid var(--border);padding:1.75rem;position:relative;overflow:hidden}
+        .otw::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--green)}
+        .otw-top{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+        .otw-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+        .otw-label{font-family:var(--mono);font-size:.7rem;color:var(--green);letter-spacing:.1em;text-transform:uppercase}
+        .otw h3{font-family:var(--display);font-size:1.6rem;color:var(--text-bright);letter-spacing:.04em;margin-bottom:.6rem}
+        .otw p{font-size:.85rem;color:var(--text-dim);line-height:1.75}
+        .otw-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+        .otw-tag{font-family:var(--mono);font-size:.6rem;color:var(--text-dim);border:1px solid var(--border);padding:.25rem .6rem;letter-spacing:.06em}
+
+        /* SKILLS */
+        .skills-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+        .sg{background:var(--panel);border:1px solid var(--border);padding:1.5rem;transition:border-color .2s,transform .2s}
+        .sg:hover{border-color:var(--green);transform:translateY(-2px)}
+        .sg-h{display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem}
+        .sg-icon{width:34px;height:34px;background:var(--green-dim);border:1px solid rgba(0,229,160,.25);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+        .sg-name{font-family:var(--mono);font-size:.68rem;color:var(--green);letter-spacing:.1em;text-transform:uppercase}
+        .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+        .tag{font-family:var(--mono);font-size:.62rem;color:var(--text-dim);background:var(--surface);border:1px solid var(--border);padding:.28rem .6rem;letter-spacing:.05em;transition:border-color .2s,color .2s}
+        .tag:hover{border-color:var(--green);color:var(--green)}
+
+        /* SERVICES */
+        .services-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border)}
+        .svi{background:var(--bg);padding:2rem;transition:background .2s}
+        .svi:hover{background:var(--panel)}
+        .svi-n{font-family:var(--mono);font-size:.62rem;color:var(--green);letter-spacing:.1em;margin-bottom:1rem}
+        .svi-t{font-family:var(--display);font-size:1.55rem;color:var(--text-bright);letter-spacing:.04em;margin-bottom:.7rem}
+        .svi p{font-size:.86rem;color:var(--text-dim);line-height:1.75}
+
+        /* WHY HIRE NEW */
+        .why-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+        .why-card{background:var(--panel);border:1px solid var(--border);padding:1.5rem;transition:border-color .2s}
+        .why-card:hover{border-color:rgba(0,229,160,.4)}
+        .why-num{font-family:var(--display);font-size:3rem;color:rgba(0,229,160,.15);line-height:1;margin-bottom:.5rem}
+        .why-title{font-family:var(--mono);font-size:.72rem;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+        .why-card p{font-size:.86rem;color:var(--text-dim);line-height:1.75}
+
+        /* CONTACT */
+        #contact{text-align:center}
+        .ci{max-width:600px;margin:0 auto}
+        .ci p{color:var(--text-dim);margin-bottom:2.5rem;line-height:1.85;font-size:.93rem}
+        .ce{font-family:var(--mono);font-size:clamp(.85rem,2.2vw,1.25rem);color:var(--green);text-decoration:none;letter-spacing:.05em;border-bottom:1px solid var(--green);padding-bottom:.2rem;transition:opacity .2s}
+        .ce:hover{opacity:.65}
+        .socials{display:flex;justify-content:center;gap:1.2rem;margin-top:2.5rem;flex-wrap:wrap}
+        .sl-link{font-family:var(--mono);font-size:.68rem;color:var(--text-dim);text-decoration:none;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border);padding:.6rem 1.1rem;transition:border-color .2s,color .2s}
+        .sl-link:hover{border-color:var(--green);color:var(--green)}
+
+        /* FOOTER */
+        footer{border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;position:relative;z-index:1}
+        .fc{font-family:var(--mono);font-size:.62rem;color:var(--text-dim);letter-spacing:.07em}
+        .fc em{color:var(--green);font-style:normal}
+        .bt{font-family:var(--mono);font-size:.62rem;color:var(--text-dim);text-decoration:none;letter-spacing:.07em;transition:color .2s}
+        .bt:hover{color:var(--green)}
+
+        /* ABOUT LIST ITEMS */
+        .about-item{font-size:.85rem;color:var(--text-dim);line-height:1.65;display:flex;align-items:baseline;gap:.5rem}
+        .ai-dot{color:var(--green);font-size:.7rem;flex-shrink:0;margin-top:.1rem}
+        .ai-tech{color:var(--text);font-weight:500}
+
+        /* ANIMATIONS */
+        @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+        .r{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+        .r.v{opacity:1;transform:translateY(0)}
+        .r2{opacity:0;transform:translateY(28px);transition:opacity .65s .15s ease,transform .65s .15s ease}
+        .r2.v{opacity:1;transform:translateY(0)}
+    </style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-logo"><span>~/</span>KumariRashmi.dev</div>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Me</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+    <div class="hero-tag">&#9654; 9+ years experience — open to freelance work</div>
+    <div>
+        <div class="hero-line"><h1>KUMARI</h1></div>
+        <div class="hero-line"><h1><em>RASHMI</em></h1></div>
+        <div class="hero-line"><h1 class="dim">DEVOPS</h1></div>
+    </div>
+    <div class="hero-bottom">
+        <p class="hero-bio">
+            <strong>9+ years</strong> building cloud infrastructure and DevOps pipelines for Deutsche Bank, Avaloq, and IBM. I design systems that are production-ready, cost-efficient, and built to last — and I bring those same enterprise standards to every freelance project.
+        </p>
+        <div class="cta">
+            <a href="#skills" class="btn btn-p">Explore Skills</a>
+            <a href="#contact" class="btn btn-o">Hire Me</a>
+        </div>
+    </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+    <div class="ticker-inner">
+        <span class="ti"><b>▶</b> AWS / GCP</span>
+        <span class="ti"><b>▶</b> CI/CD Pipelines</span>
+        <span class="ti"><b>▶</b> Docker</span>
+        <span class="ti"><b>▶</b> Kubernetes</span>
+        <span class="ti"><b>▶</b> Terraform</span>
+        <span class="ti"><b>▶</b> Java</span>
+        <span class="ti"><b>▶</b> Cloud Automation</span>
+        <span class="ti"><b>▶</b> Infrastructure as Code</span>
+        <span class="ti"><b>▶</b> AWS / GCP</span>
+        <span class="ti"><b>▶</b> CI/CD Pipelines</span>
+        <span class="ti"><b>▶</b> Docker</span>
+        <span class="ti"><b>▶</b> Kubernetes</span>
+        <span class="ti"><b>▶</b> Terraform</span>
+        <span class="ti"><b>▶</b> Java</span>
+        <span class="ti"><b>▶</b> Cloud Automation</span>
+        <span class="ti"><b>▶</b> Infrastructure as Code</span>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="sh r"><span class="sn">01</span><h2>ABOUT</h2><div class="sl"></div></div>
+    <div class="about-g">
+        <div class="about-text r">
+            <p>
+                Hi, I'm <strong>Kumari Rashmi</strong> — a DevOps Engineer with <strong>9+ years of experience</strong> helping businesses build reliable, scalable, and automated cloud infrastructure that reduces downtime and accelerates delivery.
+            </p>
+            <p>
+                I've worked with enterprise clients including <strong>Deutsche Bank, Avaloq, and IBM</strong> — environments where performance, security, and reliability aren't optional. I bring those same standards to every project I take on.
+            </p>
+            <p>
+                I specialise in designing and optimising <strong>DevOps pipelines and cloud-native systems</strong> that are production-ready and cost-efficient. My Java background means I bridge the gap between development and operations naturally.
+            </p>
+            <div class="badge-box" style="margin-bottom:1.2rem">
+                <div class="badge-title">What I can do for you</div>
+                <div style="display:flex;flex-direction:column;gap:.55rem;margin-top:.25rem">
+                    <div class="about-item"><span class="ai-dot">▶</span> Design and implement CI/CD pipelines <span class="ai-tech">(GitLab, Jenkins, GitHub Actions)</span></div>
+                    <div class="about-item"><span class="ai-dot">▶</span> Build and manage cloud infrastructure <span class="ai-tech">(GCP / AWS)</span></div>
+                    <div class="about-item"><span class="ai-dot">▶</span> Containerisation using <span class="ai-tech">Docker &amp; Kubernetes</span></div>
+                    <div class="about-item"><span class="ai-dot">▶</span> Infrastructure as Code <span class="ai-tech">(Terraform / automation)</span></div>
+                    <div class="about-item"><span class="ai-dot">▶</span> Monitoring, logging, and system reliability improvements</div>
+                    <div class="about-item"><span class="ai-dot">▶</span> Java-based backend support and integration</div>
+                </div>
+            </div>
+            <div class="badge-box">
+                <div class="badge-title">Profile &amp; Experience</div>
+                <div class="badges">
+                    <span class="badge badge-orange">9+ Years Experience</span>
+                    <span class="badge badge-blue">Deutsche Bank</span>
+                    <span class="badge badge-blue">Avaloq</span>
+                    <span class="badge badge-blue">IBM</span>
+                    <span class="badge badge-new">DevOps Engineer</span>
+                    <span class="badge badge-new">Available Now</span>
+                </div>
+            </div>
+        </div>
+        <div class="r2">
+            <div class="otw" style="margin-bottom:1.2rem">
+                <div class="otw-top">
+                    <div class="otw-dot"></div>
+                    <div class="otw-label">Status — Open to Work</div>
+                </div>
+                <h3>What You Get</h3>
+                <div style="display:flex;flex-direction:column;gap:.55rem;margin-top:.75rem">
+                    <div class="about-item"><span class="ai-dot" style="color:var(--green)">✓</span> Faster deployments with minimal risk</div>
+                    <div class="about-item"><span class="ai-dot" style="color:var(--green)">✓</span> Scalable and secure infrastructure</div>
+                    <div class="about-item"><span class="ai-dot" style="color:var(--green)">✓</span> Clean, maintainable automation</div>
+                    <div class="about-item"><span class="ai-dot" style="color:var(--green)">✓</span> Clear communication and on-time delivery</div>
+                </div>
+                <div class="otw-meta">
+                    <span class="otw-tag">Remote</span>
+                    <span class="otw-tag">Flexible hours</span>
+                    <span class="otw-tag">Hourly or fixed price</span>
+                    <span class="otw-tag">Banking &amp; Fintech experience</span>
+                </div>
+            </div>
+            <div class="otw">
+                <div class="otw-top">
+                    <div class="otw-dot"></div>
+                    <div class="otw-label">New to Freelancing — Not to the Field</div>
+                </div>
+                <p style="font-size:.85rem;color:var(--text-dim);line-height:1.75">New to freelancer.de, but not to the work. 9+ years in enterprise environments means I know how to deliver. First project — full focus, competitive rates, real results.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--surface)">
+    <div class="sh r"><span class="sn">02</span><h2>SKILLS</h2><div class="sl"></div></div>
+    <div class="skills-g">
+
+        <div class="sg r">
+            <div class="sg-h"><div class="sg-icon">&#9729;</div><div class="sg-name">Cloud Platforms</div></div>
+            <div class="tags">
+                <span class="tag">AWS</span>
+                <span class="tag">GCP</span>
+                <span class="tag">EC2</span>
+                <span class="tag">S3</span>
+                <span class="tag">IAM</span>
+                <span class="tag">GKE</span>
+                <span class="tag">Cloud Run</span>
+            </div>
+        </div>
+
+        <div class="sg r">
+            <div class="sg-h"><div class="sg-icon">&#9881;</div><div class="sg-name">CI/CD</div></div>
+            <div class="tags">
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">GitLab CI</span>
+                <span class="tag">Jenkins</span>
+                <span class="tag">ArgoCD</span>
+                <span class="tag">Automated Testing</span>
+            </div>
+        </div>
+
+        <div class="sg r">
+            <div class="sg-h"><div class="sg-icon">&#128230;</div><div class="sg-name">Docker</div></div>
+            <div class="tags">
+                <span class="tag">Docker</span>
+                <span class="tag">Docker Compose</span>
+                <span class="tag">Docker Hub</span>
+                <span class="tag">Multi-stage Builds</span>
+                <span class="tag">Containerization</span>
+            </div>
+        </div>
+
+        <div class="sg r">
+            <div class="sg-h"><div class="sg-icon">&#9881;</div><div class="sg-name">Kubernetes</div></div>
+            <div class="tags">
+                <span class="tag">Kubernetes</span>
+                <span class="tag">Helm</span>
+                <span class="tag">kubectl</span>
+                <span class="tag">Cluster Setup</span>
+                <span class="tag">Ingress</span>
+                <span class="tag">Autoscaling</span>
+            </div>
+        </div>
+
+        <div class="sg r">
+            <div class="sg-h"><div class="sg-icon">&#127959;</div><div class="sg-name">Terraform</div></div>
+            <div class="tags">
+                <span class="tag">Terraform</span>
+                <span class="tag">IaC</span>
+                <span class="tag">Modules</span>
+                <span class="tag">State Management</span>
+                <span class="tag">Cloud Provisioning</span>
+            </div>
+        </div>
+
+        <div class="sg r">
+            <div class="sg-h"><div class="sg-icon">&#9749;</div><div class="sg-name">Java</div></div>
+            <div class="tags">
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">Maven</span>
+                <span class="tag">Gradle</span>
+                <span class="tag">Build Automation</span>
+            </div>
+        </div>
+
+        <div class="sg r">
+            <div class="sg-h"><div class="sg-icon">&#128295;</div><div class="sg-name">Cloud Automation</div></div>
+            <div class="tags">
+                <span class="tag">Ansible</span>
+                <span class="tag">Shell Scripting</span>
+                <span class="tag">Python</span>
+                <span class="tag">Cron Jobs</span>
+                <span class="tag">Auto-scaling</span>
+            </div>
+        </div>
+
+        <div class="sg r">
+            <div class="sg-h"><div class="sg-icon">&#128202;</div><div class="sg-name">DevOps Practices</div></div>
+            <div class="tags">
+                <span class="tag">Git</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Nginx</span>
+                <span class="tag">Monitoring</span>
+                <span class="tag">Prometheus</span>
+                <span class="tag">Grafana</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="sh r"><span class="sn">03</span><h2>SERVICES</h2><div class="sl"></div></div>
+    <div class="services-list">
+        <div class="svi r">
+            <div class="svi-n">01 ——</div>
+            <div class="svi-t">CI/CD Pipeline Setup</div>
+            <p>Design and implement automated pipelines using GitHub Actions, GitLab CI, or Jenkins. From code push to production — fully automated.</p>
+        </div>
+        <div class="svi r">
+            <div class="svi-n">02 ——</div>
+            <div class="svi-t">Cloud Infrastructure</div>
+            <p>Provision and manage cloud resources on AWS or GCP using Terraform. Scalable, repeatable, and cost-conscious architecture.</p>
+        </div>
+        <div class="svi r">
+            <div class="svi-n">03 ——</div>
+            <div class="svi-t">Docker & Kubernetes</div>
+            <p>Containerize your application with Docker and orchestrate it on Kubernetes. Cluster setup, Helm charts, ingress, and autoscaling included.</p>
+        </div>
+        <div class="svi r">
+            <div class="svi-n">04 ——</div>
+            <div class="svi-t">Cloud Automation</div>
+            <p>Automate repetitive infrastructure tasks with Ansible, shell scripts, or Python. Save time and eliminate human error at scale.</p>
+        </div>
+        <div class="svi r">
+            <div class="svi-n">05 ——</div>
+            <div class="svi-t">Monitoring Setup</div>
+            <p>Get visibility into your systems with Prometheus and Grafana dashboards, log aggregation, and alerting rules.</p>
+        </div>
+        <div class="svi r">
+            <div class="svi-n">06 ——</div>
+            <div class="svi-t">Java App DevOps</div>
+            <p>Combine Java development knowledge with DevOps expertise to build, test, and deploy Java/Spring Boot apps efficiently.</p>
+        </div>
+    </div>
+</section>
+
+<!-- WHY HIRE ME -->
+<section id="why" style="background:var(--surface)">
+    <div class="sh r"><span class="sn">04</span><h2>WHY ME</h2><div class="sl"></div></div>
+    <div class="why-g">
+        <div class="why-card r">
+            <div class="why-num">01</div>
+            <div class="why-title">Enterprise-Grade Experience</div>
+            <p>9+ years working with Deutsche Bank, Avaloq, and IBM — where performance, security, and reliability are non-negotiable. I bring those same standards to your project.</p>
+        </div>
+        <div class="why-card r">
+            <div class="why-num">02</div>
+            <div class="why-title">Banking & Fintech Expertise</div>
+            <p>I've operated in regulated, high-stakes financial environments. Your infrastructure will be built with the same rigour applied at the world's top institutions.</p>
+        </div>
+        <div class="why-card r">
+            <div class="why-num">03</div>
+            <div class="why-title">Full-Stack DevOps Thinking</div>
+            <p>From CI/CD pipelines to cloud provisioning to Kubernetes orchestration — I own the full delivery chain, not just one piece of it.</p>
+        </div>
+        <div class="why-card r">
+            <div class="why-num">04</div>
+            <div class="why-title">Dev + Ops in One Person</div>
+            <p>My Java background means I speak developer. I understand what's being deployed, not just how to deploy it — which makes collaboration faster and smoother.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="ci">
+        <div class="sh r" style="justify-content:center;margin-bottom:2rem"><span class="sn">05</span><h2>CONTACT</h2></div>
+        <p class="r">Ready to start your project? Whether it's setting up a pipeline, containerizing an app, or provisioning cloud infrastructure — let's talk. I respond quickly and I'm easy to work with.</p>
+        <a href="mailto:fromecetoit@gmail.com" class="ce r">fromecetoit@gmail.com</a>
+        <div class="socials r">
+            <a href="https://www.freelancer.de/u/kumarir72" class="sl-link" target="_blank">Freelancer.de</a>
+            <a href="https://github.com/Rashmik3" class="sl-link" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/kumari-rashmi-30b69b163/" class="sl-link" target="_blank">LinkedIn</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="fc">© 2025 <em>Kumari Rashmi</em> — Pure HTML. Hosted free on GitHub Pages.</div>
+    <a href="#hero" class="bt">&#8593; Back to top</a>
+</footer>
+
+<script>
+    // Cursor
+    const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+    (function anim(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+    document.querySelectorAll('a,button,.sg,.why-card,.svi').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';ring.style.width='46px';ring.style.height='46px';});
+      el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='34px';ring.style.height='34px';});
+    });
+    // Scroll reveal
+    const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);}}),{threshold:.1});
+    document.querySelectorAll('.r,.r2').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
